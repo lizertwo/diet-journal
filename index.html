@@ -36,7 +36,7 @@ h1{font:700 52px/1.02 Georgia,serif;margin:8px 0 12px;color:#111827}
 .inspoLabel{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d1d5db}
 .inspoName{font:700 34px/1.05 Georgia,serif;margin:6px 0 8px}
 .inspoText{font-size:14px;color:#f3f4f6;max-width:90%}
-.inspoHint{margin-top:10px;font-size:12px;color:#d1d5db}
+
 section,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 8px 24px rgba(17,24,39,.03)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:42px}}
@@ -66,10 +66,9 @@ hr.soft{border:0;border-top:1px solid #eceef2;margin:16px 0}
   <header class="hero">
     <div class="heroGrid">
       <div>
-        <div class="eyebrow">COLD CITY GIRL · BODY GOAL JOURNAL</div>
+        <div class="eyebrow">COLD CITY GIRL · PERSONAL JOURNAL</div>
         <h1>Diet Journal.</h1>
-        <div class="subtitle">变瘦不是靠情绪，而是靠记录、清楚和一点点坚持。把今天吃了什么、离目标还有多远，都变成你看得见的东西。</div>
-        <div id="motivation" class="motivation">今日鼓励：你不需要突然变得很狠，只需要今天比昨天更清楚一点。</div>
+        <div class="subtitle">记录日常饮食、体重与生活状态，关注长期健康。</div>
         <div class="heroTags">
           <span class="tag">减脂记录</span>
           <span class="tag">热量管理</span>
@@ -78,14 +77,7 @@ hr.soft{border:0;border-top:1px solid #eceef2;margin:16px 0}
         </div>
       </div>
       <div class="inspoCard">
-        <img id="inspoImg" class="inspoImg" alt="今日减脂灵感图">
-        <div class="inspoOverlay"></div>
-        <div class="inspoInfo">
-          <div class="inspoLabel">Today’s Inspiration</div>
-          <div id="inspoName" class="inspoName">Daily Muse</div>
-          <div id="inspoText" class="inspoText">今天也让自己更接近理想状态一点。</div>
-          <div class="inspoHint">每天自动切换一张激励图位和一句提醒。若你之后提供具体爱豆图片，我可以再替换成更贴合的版本。</div>
-        </div>
+        <img id="inspoImg" class="inspoImg" alt="城市时尚灵感壁纸">
       </div>
     </div>
   </header>
@@ -95,12 +87,12 @@ hr.soft{border:0;border-top:1px solid #eceef2;margin:16px 0}
     <div class="cols3">
       <div><label class="small">身高（cm）</label><input id="height" type="number" min="50" max="250" placeholder="例如 169"></div>
       <div><label class="small">当前体重（kg）</label><input id="currentWeight" type="number" min="1" max="300" step="0.1" placeholder="例如 57"></div>
-      <div><label class="small">目标体重（kg）</label><input id="goalWeight" type="number" min="1" max="300" step="0.1" placeholder="例如 52"></div>
+      <div><label class="small">目标体重（kg）</label><input id="goalWeight" type="number" min="1" max="300" step="0.1" placeholder="选填"></div>
     </div>
     <div class="line" style="margin-top:10px"><button id="saveProfile" class="primary">保存我的目标</button><button id="clearProfile" class="soft">清空档案</button></div>
   </section>
 
-  <div class="grid2">
+  <div>
     <section>
       <h2>减脂进度总览</h2>
       <div class="grid3">
@@ -113,16 +105,7 @@ hr.soft{border:0;border-top:1px solid #eceef2;margin:16px 0}
         <div class="progress" style="margin-top:8px"><div id="goalBar" class="bar"></div></div>
       </div>
     </section>
-    <section>
-      <h2>今日减脂提醒</h2>
-      <div class="quoteBox">
-        <div id="reminder1">• 先记录，再判断，不要凭感觉估热量。</div>
-        <div id="reminder2" style="margin-top:8px">• 想吃可以吃，但最好吃得清楚。</div>
-        <div id="reminder3" style="margin-top:8px">• 今天多清醒一点，明天就少后悔一点。</div>
-      </div>
-      <hr class="soft">
-      <div class="small">如果你后面给我指定爱豆名单或你喜欢的图片，我可以再把右侧“今日灵感”模块换成更贴脸的版本。现在这版先做成会每天轮换的激励模块。</div>
-    </section>
+
   </div>
 
   <section>
@@ -139,7 +122,7 @@ hr.soft{border:0;border-top:1px solid #eceef2;margin:16px 0}
 
     <div class="targetbox">
       <label for="target"><strong>全局每日热量参考值（kcal）</strong></label>
-      <input id="target" type="number" min="1" step="1" placeholder="例如 1400">
+      <input id="target" type="number" min="1" step="1" placeholder="选填">
       <div class="line">
         <button id="saveTarget" class="primary">保存并应用于今天及以后</button>
         <button id="clearTarget" class="soft">从今天起取消参考值</button>
@@ -182,11 +165,7 @@ hr.soft{border:0;border-top:1px solid #eceef2;margin:16px 0}
     </table>
   </section>
 
-  <section>
-    <h2>数据管理</h2>
-    <div class="line"><button id="export">导出备份 JSON</button><button id="csv">导出 CSV</button><button id="import">导入备份</button><input type="file" accept=".json" id="file" hidden></div>
-    <p class="small">数据保存在当前浏览器，不会自动跨设备同步。GitHub Pages 适合托管网页本身，不适合公开存储你的私人饮食数据。</p>
-  </section>
+  <section id="weightTrend"><div class="line between"><h2>Weight Trend · 体重变化</h2><select id="weightRange" aria-label="时间范围"><option value="7">最近7天</option><option value="30" selected>最近30天</option><option value="all">全部记录</option></select></div><div class="cols"><input id="weightDate" type="date" aria-label="测量日期"><input id="weightValue" type="number" min="1" max="300" step="0.1" placeholder="体重 kg" aria-label="体重 kg"></div><div class="line" style="margin-top:10px"><button id="weightSave" class="primary">保存体重</button><button id="weightDelete">删除该日记录</button></div><p id="weightDetail" class="small" aria-live="polite"></p><svg id="weightChart" viewBox="0 0 640 260" role="img" aria-label="体重变化折线图" style="width:100%;height:auto"></svg><p class="small">仅显示实际测量值。日常体重受水分等因素影响。记录保存在当前浏览器。</p></section>
 
   <div class="footerNote">热量、BMI 与进度仅用于个人记录和自我管理，不构成医疗建议。</div>
 </main>
@@ -198,68 +177,19 @@ data.profile??={height:'',currentWeight:'',goalWeight:''}; data.targetHistory??=
 let now=new Date(),day=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`,view=new Date(now.getFullYear(),now.getMonth(),1),edit=-1;
 const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const sum=a=>a.reduce((s,r)=>s+r.kcal,0), rows=()=>data.records[day]||[];
-const inspirationPool=[
-  {
-    name:'City Body Mood',
-    text:'清晰、轻盈、克制感。今天吃得更明白一点，就是在给自己的线条感加分。',
-    image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    name:'Stage Fit Energy',
-    text:'不是突然瘦下来，而是每天都让自己更接近想要的状态。',
-    image:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    name:'Clean Girl Shape',
-    text:'少一点失控，多一点选择权。你在做的不是节食，是身体管理。',
-    image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    name:'Runway Discipline',
-    text:'你的记录会慢慢变成你的习惯，你的习惯会慢慢变成你的身材。',
-    image:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    name:'Cold Seoul Vibe',
-    text:'今天也把状态养得更漂亮一点。体重不是全部，但它会回应你的坚持。',
-    image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80'
-  }
-];
-const reminderPool=[
-  ['• 先记录，再判断，不要凭感觉估热量。','• 想吃可以吃，但最好吃得清楚。','• 今天多清醒一点，明天就少后悔一点。'],
-  ['• 今天控制住的一点点，都是明天线条感的来源。','• 如果想吃零食，先给自己十分钟缓冲。','• 先保证蛋白质，再决定要不要加甜品。'],
-  ['• 不用极端，只要今天别放弃。','• 聚餐也可以记录，记录比完美更重要。','• 饿不代表失败，失控才会让你更难受。'],
-  ['• 身材管理不是惩罚，是更喜欢自己的方式。','• 今天的每一条记录，都是在帮未来的自己。','• 晚上如果嘴馋，先喝水再决定。'],
-  ['• 看清热量，比盲目少吃更有效。','• 你不是没自制力，你只是需要一个更清楚的系统。','• 把减脂过成一种审美，而不是痛苦。']
-];
+const inspirationPool=["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%221000%22%20viewBox%3D%220%200%20800%201000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%23d8dde0%22%2F%3E%3Cpath%20d%3D%22M0%20100L420%200%20420%201000%200%201000Z%22%20fill%3D%22%23252b32%22%2F%3E%3Cpath%20d%3D%22M480%200H800V1000H650Z%22%20fill%3D%22%23adb9c4%22%2F%3E%3Cg%20stroke%3D%22white%22%20opacity%3D%22.3%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%20350H800M0%20700H800M220%200V1000M620%200V1000%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22360%22%20r%3D%22125%22%20fill%3D%22%23252b32%22%20opacity%3D%22.25%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22890%22%20fill%3D%22white%22%20font-family%3D%22Georgia%22%20font-size%3D%2264%22%3ESEOUL%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22930%22%20fill%3D%22white%22%20font-family%3D%22sans-serif%22%20letter-spacing%3D%228%22%20font-size%3D%2215%22%3ECITY%20EDITION%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%221000%22%20viewBox%3D%220%200%20800%201000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%23b9c0ca%22%2F%3E%3Cpath%20d%3D%22M0%20100L420%200%20420%201000%200%201000Z%22%20fill%3D%22%2334343f%22%2F%3E%3Cpath%20d%3D%22M480%200H800V1000H650Z%22%20fill%3D%22%23e5e0d8%22%2F%3E%3Cg%20stroke%3D%22white%22%20opacity%3D%22.3%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%20350H800M0%20700H800M220%200V1000M620%200V1000%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22360%22%20r%3D%22125%22%20fill%3D%22%2334343f%22%20opacity%3D%22.25%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22890%22%20fill%3D%22white%22%20font-family%3D%22Georgia%22%20font-size%3D%2264%22%3ESEOUL%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22930%22%20fill%3D%22white%22%20font-family%3D%22sans-serif%22%20letter-spacing%3D%228%22%20font-size%3D%2215%22%3ECITY%20EDITION%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%221000%22%20viewBox%3D%220%200%20800%201000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%23e5e3df%22%2F%3E%3Cpath%20d%3D%22M0%20100L420%200%20420%201000%200%201000Z%22%20fill%3D%22%2320252b%22%2F%3E%3Cpath%20d%3D%22M480%200H800V1000H650Z%22%20fill%3D%22%238d9ba6%22%2F%3E%3Cg%20stroke%3D%22white%22%20opacity%3D%22.3%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%20350H800M0%20700H800M220%200V1000M620%200V1000%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22360%22%20r%3D%22125%22%20fill%3D%22%2320252b%22%20opacity%3D%22.25%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22890%22%20fill%3D%22white%22%20font-family%3D%22Georgia%22%20font-size%3D%2264%22%3ESEOUL%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22930%22%20fill%3D%22white%22%20font-family%3D%22sans-serif%22%20letter-spacing%3D%228%22%20font-size%3D%2215%22%3ECITY%20EDITION%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%221000%22%20viewBox%3D%220%200%20800%201000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%23bbc5c8%22%2F%3E%3Cpath%20d%3D%22M0%20100L420%200%20420%201000%200%201000Z%22%20fill%3D%22%2328363c%22%2F%3E%3Cpath%20d%3D%22M480%200H800V1000H650Z%22%20fill%3D%22%23e8e9e3%22%2F%3E%3Cg%20stroke%3D%22white%22%20opacity%3D%22.3%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%20350H800M0%20700H800M220%200V1000M620%200V1000%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22360%22%20r%3D%22125%22%20fill%3D%22%2328363c%22%20opacity%3D%22.25%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22890%22%20fill%3D%22white%22%20font-family%3D%22Georgia%22%20font-size%3D%2264%22%3ESEOUL%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22930%22%20fill%3D%22white%22%20font-family%3D%22sans-serif%22%20letter-spacing%3D%228%22%20font-size%3D%2215%22%3ECITY%20EDITION%3C%2Ftext%3E%3C%2Fsvg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%221000%22%20viewBox%3D%220%200%20800%201000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%23d3cbd0%22%2F%3E%3Cpath%20d%3D%22M0%20100L420%200%20420%201000%200%201000Z%22%20fill%3D%22%23292831%22%2F%3E%3Cpath%20d%3D%22M480%200H800V1000H650Z%22%20fill%3D%22%239c9dab%22%2F%3E%3Cg%20stroke%3D%22white%22%20opacity%3D%22.3%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%20350H800M0%20700H800M220%200V1000M620%200V1000%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22360%22%20r%3D%22125%22%20fill%3D%22%23292831%22%20opacity%3D%22.25%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22890%22%20fill%3D%22white%22%20font-family%3D%22Georgia%22%20font-size%3D%2264%22%3ESEOUL%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22930%22%20fill%3D%22white%22%20font-family%3D%22sans-serif%22%20letter-spacing%3D%228%22%20font-size%3D%2215%22%3ECITY%20EDITION%3C%2Ftext%3E%3C%2Fsvg%3E"];
+let previous;try{previous=Number(sessionStorage.getItem("last-wallpaper")??-1)}catch{}
+const choices=inspirationPool.map((_,i)=>i).filter(i=>i!==previous);const wallpaper=choices[Math.floor(Math.random()*choices.length)];try{sessionStorage.setItem("last-wallpaper",String(wallpaper))}catch{}
+$("inspoImg").src=inspirationPool[wallpaper];
 function save(){try{localStorage.setItem('diet-v1',JSON.stringify(data))}catch{alert('浏览器存储不可用，请导出备份')}}
 function el(tag,text,cls){let e=document.createElement(tag); if(text!==undefined&&text!==null)e.textContent=text; if(cls)e.className=cls; return e}
 function reset(){edit=-1; $('form').reset(); $('formTitle').textContent='添加饮食'; $('cancel').hidden=true}
-function selectDay(d){day=d; view=new Date(d+'T12:00:00'); view.setDate(1); reset(); render()}
+function selectDay(d){day=d;$('weightDate').value=d;$('weightValue').value=data.weights?.[d]??''; view=new Date(d+'T12:00:00'); view.setDate(1); reset(); render()}
 function today(){return fmt(new Date())}
 function targetFor(d){let k=Object.keys(data.targetHistory||{}).filter(x=>x<=d).sort().pop(); return k?data.targetHistory[k]:null}
 function todayTarget(){return targetFor(day)}
 function changeTarget(v){let d=today(); for(let k of Object.keys(data.targetHistory)) if(k>=d) delete data.targetHistory[k]; data.targetHistory[d]=v; save(); render()}
 function clearTargetFromToday(){let d=today(); for(let k of Object.keys(data.targetHistory)) if(k>=d) delete data.targetHistory[k]; data.targetHistory[d]=null; save(); render()}
-function motivationText(){
-  const tips=[
-    '今日鼓励：你不需要突然变得很狠，只需要今天比昨天更清楚一点。',
-    '今日鼓励：身材管理的关键不是完美，而是别彻底放弃。',
-    '今日鼓励：你现在做的每一条记录，都会回到你的身体上。',
-    '今日鼓励：清楚自己吃了什么，会让你更容易瘦下来。',
-    '今日鼓励：今天的克制，都是明天更轻盈的底气。'
-  ];
-  let idx=(new Date(day).getDate()||1)%tips.length; return tips[idx];
-}
-function renderInspiration(){
-  let idx=(new Date(day).getDate()||1)%inspirationPool.length;
-  let item=inspirationPool[idx];
-  $('inspoImg').src=item.image;
-  $('inspoName').textContent=item.name;
-  $('inspoText').textContent=item.text;
-  let rs=reminderPool[idx%reminderPool.length];
-  $('reminder1').textContent=rs[0]; $('reminder2').textContent=rs[1]; $('reminder3').textContent=rs[2];
-}
 function renderProfile(){
   const p=data.profile||{}; $('height').value=p.height||''; $('currentWeight').value=p.currentWeight||''; $('goalWeight').value=p.goalWeight||'';
   let h=Number(p.height), cw=Number(p.currentWeight), gw=Number(p.goalWeight);
@@ -285,14 +215,25 @@ function renderProfile(){
 function renderTarget(){
   let t=todayTarget(); $('target').value=targetFor(today())??''; $('targetSummary').textContent=day+' 的参考值：'+(t==null?'未设置':t+' kcal'); $('todayTargetCard').textContent=t==null?'—':t+' kcal';
 }
-function compareText(){
-  let t=todayTarget(); let actual=sum(rows().filter(r=>r.done));
-  if(t==null){$('compareTarget').textContent='';return}
-  let diff=actual-t;
-  $('compareTarget').textContent=diff===0?'今天刚好达到参考值。':diff<0?`今天比参考值少 ${Math.abs(diff)} kcal。`:`今天比参考值多 ${diff} kcal。`;
+function compareText(){$('compareTarget').textContent='参考值不限制实际饮食。';}
+function renderWeight(){
+ data.weights??={};const date=$('weightDate');if(!date.value){date.value=day;$('weightValue').value=data.weights[day]??''}date.max=today();
+ const svg=$('weightChart');svg.replaceChildren();const cutoff=new Date(today()+'T12:00:00');const range=$('weightRange').value;if(range!=='all')cutoff.setDate(cutoff.getDate()-Number(range)+1);
+ const points=Object.entries(data.weights).map(([d,w])=>[d,Number(w)]).filter(([d,w])=>Number.isFinite(w)&&w>0&&d<=today()&&(range==='all'||d>=fmt(cutoff))).sort((a,b)=>a[0].localeCompare(b[0]));
+ const node=(tag,attrs,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!=null)e.textContent=txt;svg.append(e);return e};
+ if(!points.length){node('text',{x:320,y:130,'text-anchor':'middle',fill:'#6b7280','font-size':16},'暂无实际体重记录');$('weightDetail').textContent='选择日期并输入测量值，即可绘制趋势。';return;}
+ const vals=points.map(p=>p[1]),lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,ts=points.map(p=>Date.parse(p[0]+'T12:00:00Z')),min=ts[0],max=ts[ts.length-1];const x=i=>max===min?340:65+(ts[i]-min)/(max-min)*550,y=w=>215-(w-lo)/(hi-lo)*185;
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,yy=y(v);node('line',{x1:60,x2:615,y1:yy,y2:yy,stroke:'#e5e7eb'});node('text',{x:52,y:yy+4,'text-anchor':'end',fill:'#6b7280','font-size':12},v.toFixed(1));}
+ if(points.length>1)node('polyline',{points:points.map((p,i)=>x(i)+','+y(p[1])).join(' '),fill:'none',stroke:'#374151','stroke-width':2.5});
+ points.forEach(([d,w],i)=>{let c=node('circle',{cx:x(i),cy:y(w),r:5,fill:'#374151',tabindex:0,role:'button','aria-label':d+' '+w+' kg'});let show=()=>{$('weightDetail').textContent=d+' · '+w.toFixed(1)+' kg';date.value=d;$('weightValue').value=w};c.onclick=show;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}};if(i===0||i===points.length-1)node('text',{x:x(i),y:240,'text-anchor':i===0&&points.length>1?'start':i===points.length-1&&points.length>1?'end':'middle',fill:'#6b7280','font-size':12},d.slice(5));});$('weightDetail').textContent=points.length+' 条实际记录';
 }
-function render(){
-  $('motivation').textContent=motivationText(); renderInspiration(); renderProfile(); renderTarget();
+$('weightRange').onchange=renderWeight;
+$('weightDate').onchange=()=>{$('weightValue').value=data.weights?.[$('weightDate').value]??''};
+$('weightSave').onclick=()=>{let d=$('weightDate').value,w=Number($('weightValue').value);if(!d||d>today()||!$('weightValue').value||!Number.isFinite(w)||w<1||w>300){alert('请输入有效的实际测量日期和体重');return}data.weights??={};data.weights[d]=w;save();renderWeight()};
+$('weightDelete').onclick=()=>{let d=$('weightDate').value;if(data.weights?.[d]!=null&&confirm('删除该日体重记录？')){delete data.weights[d];$('weightValue').value='';save();renderWeight()}};
+
+function render(){renderWeight();
+  renderProfile(); renderTarget();
   let y=view.getFullYear(),m=view.getMonth(); $('month').textContent=`${y}年 ${m+1}月`;
   $('calendar').replaceChildren(); ['一','二','三','四','五','六','日'].forEach(w=>$('calendar').append(el('small',w)));
   for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++) $('calendar').append(el('span',''));
@@ -328,34 +269,12 @@ function calc(){let a=$('density').value,b=$('grams').value; return a!==''&&b!==
 for(let id of ['density','grams']) $(id).oninput=()=>{$('calc').textContent=calc()===null?'输入营养标签和份量':calc()+' kcal'};
 $('apply').onclick=()=>{if(calc()!==null) $('kcal').value=calc()};
 function download(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a'); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('export').onclick=()=>download('diet-backup.json',JSON.stringify(data,null,2),'application/json');
-$('csv').onclick=()=>{let q=v=>'"'+String(v).replaceAll('"','""')+'"'; download('diet.csv','\ufeff'+[['日期','餐次','食物','份量','kcal','状态'],...Object.entries(data.records).flatMap(([d,rs])=>rs.map(r=>[d,r.meal,r.food,r.portion,r.kcal,r.done?'已食用':'计划']))].map(r=>r.map(q).join(',')).join('\n'),'text/csv')};
-$('import').onclick=()=>$('file').click();
-$('file').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text()); if(!v.records||!v.notes) throw Error(); if(confirm('用备份替换当前记录？')){ data={...seed,...v,profile:v.profile||seed.profile,targetHistory:v.targetHistory||{},startWeight:v.startWeight||''}; save(); reset(); render(); }}catch{alert('备份格式无效')} e.target.value=''};
 function targetValue(){let v=Number($('target').value); if(!$('target').value||!Number.isSafeInteger(v)||v<=0){alert('请输入有效的正整数热量参考值'); return null} return v}
 $('saveTarget').onclick=()=>{let v=targetValue(); if(v!==null) changeTarget(v)};
 $('clearTarget').onclick=()=>{if(confirm('从今天起取消参考值？历史日期不受影响。')) clearTargetFromToday()};
 $('saveProfile').onclick=()=>{data.profile={height:$('height').value, currentWeight:$('currentWeight').value, goalWeight:$('goalWeight').value}; if(!data.startWeight && $('currentWeight').value) data.startWeight=$('currentWeight').value; save(); render()};
 $('clearProfile').onclick=()=>{if(confirm('清空身高、体重和目标体重？')){data.profile={height:'',currentWeight:'',goalWeight:''}; data.startWeight=''; save(); render()}};
-if(!Object.keys(data.records).length){
-  data.records['2026-12-11']=[
-    {meal:'午餐',food:'一风堂照烧鸡扒半熟玉子饭',portion:'2/3份',kcal:500,done:true},
-    {meal:'下午茶',food:'Beryl’s 巧克力',portion:'1份',kcal:55,done:true},
-    {meal:'下午茶',food:'霸王茶姬·提苏红袍',portion:'三口',kcal:100,done:true},
-    {meal:'晚餐',food:'鸭油薯条',portion:'10根',kcal:160,done:true},
-    {meal:'晚餐',food:'虾肉西多士',portion:'1/3块',kcal:110,done:true},
-    {meal:'晚餐',food:'紫薯 Cup',portion:'1小杯',kcal:130,done:true},
-    {meal:'晚餐',food:'蜂蜜牛奶酒',portion:'半杯',kcal:115,done:true}
-  ];
-  data.records['2026-12-12']=[
-    {meal:'午餐',food:'意大利面',portion:'半碗',kcal:350,done:true},
-    {meal:'午餐',food:'朗姆巴斯克',portion:'半个',kcal:170,done:true},
-    {meal:'午餐',food:'抹茶巴斯克',portion:'半个',kcal:175,done:true},
-    {meal:'下午茶',food:'苹果',portion:'1个',kcal:60,done:false}
-  ];
-}
-if(!data.profile.height) data.profile.height='169';
-if(!data.profile.currentWeight) data.profile.currentWeight='57';
+
 render();
 </script>
 </body>
